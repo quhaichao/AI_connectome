@@ -1,0 +1,67 @@
+seed: 1
+device: cuda
+graph_dir: data/processed/fc-ramp20-replication20-20261031-init-seed13
+cell_groups: configs/cell_groups.yaml
+output_dir: runs/default
+task:
+  name: olfactory_conditioning
+  num_odors: 32
+  sequence_length: 32
+  odor_start: 3
+  odor_steps: 8
+  reinforcement_start: 14
+  reinforcement_steps: 4
+  odor_amplitude: 1.0
+  dopamine_amplitude: 1.0
+  noise_std: 0.02
+  odor_pattern_mode: glomerular_correlated
+  active_glomerulus_fraction: 0.2
+  concentration_min: 0.5
+  concentration_max: 1.5
+  odor_pattern_seed: 1701
+  valence_seed: 3101
+  reversal_step: null
+model:
+  training_mode: readout
+  io_policy: biological
+  leak: 0.2
+  activation: relu
+  edge_chunk_size: 8000000
+  gradient_checkpointing: false
+  recurrent_backend: sparse_fixed
+  train_readout: true
+  readout_pool: temporal_max
+  readout_normalization: calibrated
+  readout_min_scale: 1.0e-06
+training:
+  steps: 400
+  batch_size: 2
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  connectome_prior_strength: 0.001
+  grad_clip: 1.0
+  eval_every: 100
+  eval_steps:
+  - 0
+  - 1
+  - 5
+  - 10
+  - 20
+  - 50
+  - 100
+  - 200
+  - 300
+  - 400
+  eval_batches: 16
+  eval_batch_size: 32
+  early_aulc_steps: 100
+  accuracy_threshold: 0.9
+  threshold_consecutive_evals: 3
+  activity_samples: 32
+  activity_batch_size: 32
+  analysis_nodes: 256
+  record_fractions:
+  - 0.0
+  - 1.0
+  calibration_samples: 128
+  calibration_batch_size: 32

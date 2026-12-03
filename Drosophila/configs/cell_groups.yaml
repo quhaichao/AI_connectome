@@ -1,0 +1,41 @@
+groups:
+  orn:
+    all:
+      - column: class
+        equals: olfactory
+    min_nodes: 2
+  dan_positive:
+    any:
+      - column: type
+        pattern: ^PAM
+      - column: subclass
+        pattern: ^PAM
+    min_nodes: 1
+  dan_negative:
+    any:
+      - column: type
+        pattern: ^PPL1
+      - column: subclass
+        pattern: ^PPL1
+    min_nodes: 1
+  kc:
+    any:
+      - column: class
+        pattern: ^KC$|Kenyon
+      - column: type
+        pattern: ^KC
+    min_nodes: 10
+  mbon:
+    any:
+      - column: class
+        pattern: MBON
+      - column: type
+        pattern: ^MBON
+    min_nodes: 2
+  output:
+    any:
+      - column: class
+        pattern: MBON
+      - column: type
+        pattern: ^MBON
+    min_nodes: 2

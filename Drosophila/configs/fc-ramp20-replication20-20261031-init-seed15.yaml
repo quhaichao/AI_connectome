@@ -1,0 +1,103 @@
+base_config: base_fc-ramp20-replication20-20261031-init-seed15.yaml
+output_root: runs/fc-ramp20-replication20-20261031-init-seed15
+device: cuda
+seeds:
+- 15
+steps: 1000
+batch_size: 8
+snapshot_steps:
+- 0
+- 10
+- 20
+- 30
+- 40
+- 50
+- 60
+- 70
+- 80
+- 90
+- 100
+- 110
+- 120
+- 130
+- 140
+- 150
+- 200
+- 250
+- 300
+- 350
+- 400
+- 450
+- 500
+- 550
+- 600
+- 650
+- 700
+- 750
+- 800
+- 850
+- 900
+- 950
+- 1000
+probe_repeats: 32
+probe_batch_size: 32
+response_window:
+- 6
+- 14
+readout_lr: 0.0003
+edge_lr: 0.006
+perturb_pairs: 10
+perturb_start: 0
+perturb_stop: 100
+conditions:
+- name: activity-calibrated-AdamW
+  training_mode: constrained_edges
+  edge_lr: 0.006
+  decoder_warmup_steps: 0
+  preserve_recurrent_input_budget: false
+  pathway_update_multipliers:
+    kc_mbon: 1.0
+    pn_kc: 1.0
+    mbon_mbon: 1.0
+  model:
+    plastic_edge_policy: edge_indices_file
+    cached_fixed_backward: true
+    readout_window:
+    - 6
+    - 14
+    train_readout: true
+    readout_pool: temporal_mean
+    plastic_edge_indices_file: reports/fc-ramp20-replication20-20261031-init-seed15/plastic_edges.npy
+    recurrent_backend: sparse_fixed
+    gradient_checkpointing: false
+    edge_chunk_size: 2000000
+  task:
+    num_odors: 16
+    odor_patterns_file: data/odor/door_patterns_diverse.npy
+    valence_mode: random_balanced
+    valence_balance_trials: 10000
+    valence_max_opposite_similarity: 0.7
+    label_mode: odor_identity
+    valence_seed: null
+    noise_std: 0.06
+    concentration_min: 0.25
+    concentration_max: 2.0
+  probe_task:
+    noise_std: 0.06
+    concentration_min: 0.25
+    concentration_max: 2.0
+  base_config: base_fc-ramp20-replication20-20261031-init-seed15.yaml
+  readout_init_std: 0.01
+  optimizer:
+    name: adamw
+    weight_decay: 0.0001
+task:
+  sequence_length: 20
+kc_panel_size: 0
+input_diagnostics: false
+lr_milestones: {}
+record_pn_panel: false
+pn_snapshot_steps: []
+extended_edge_diagnostics: true
+probe_seed: 40015
+calibration_seed: 215
